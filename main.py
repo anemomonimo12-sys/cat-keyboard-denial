@@ -185,20 +185,19 @@ def draw():
     ellipse(122, 98, 13, 13, RED)
     ellipse(162, 98, 13, 13, YELLOW)
     ellipse(202, 98, 13, 13, C("2ec4b6"))
-    text(250, 84, "MAIL - DRAFT", 4, INK)
-    # the crime, in big type
+    text(250, 84, "MAIL", 4, INK)
+    # the crime, in big type (kept clear of the cat's head, right side)
     text(120, 150, "TO: BOSS", 7, INK)
     text(120, 222, "I QUIT!!", 11, RED)
-    text(120, 322, "ASDFGHJKL;;;", 8, INK)
-    text(120, 392, "QWERTYUIOP", 8, INK)
-    text(120, 462, "ZZZZZZZZZZ", 8, INK)
-    # SENT stamp, tilted, top-right of screen
-    poly([(700, 150), (928, 118), (940, 196), (712, 228)], WHITE)
-    poly([(706, 156), (922, 126), (932, 190), (716, 220)], RED)
-    text(742, 152, "SENT!", 8, WHITE)
-    # monitor stand (mostly hidden by cat)
-    rect(452, 556, 120, 66, MON)
-    rect(372, 618, 280, 22, MON)
+    text(118, 330, "ASDFGHJK;;", 7, INK)
+    text(118, 396, "QWERTYUIOP", 6, INK)
+    text(118, 456, "ZZZZZZZZZ", 7, INK)
+    # SENT stamp, tilted, top-right of screen; text sized to fit inside
+    poly([(692, 148), (930, 114), (942, 200), (704, 234)], WHITE)
+    poly([(700, 156), (922, 124), (932, 192), (712, 224)], RED)
+    text(754, 156, "SENT!", 6, WHITE)
+    # monitor stand, tucked behind the cat (no stray bar by the cheek)
+    rect(470, 556, 90, 60, MON)
 
     # ---- keyboard (bottom, cat sits on it) ----
     poly([(70, 800), (954, 800), (1006, 1006), (18, 1006)], KB_D)
@@ -220,30 +219,39 @@ def draw():
     # ---- cat body sitting on the keyboard ----
     ellipse(640, 800, 235, 215, ORANGE)            # haunches/body
     ellipse(640, 838, 150, 150, CREAM)             # belly
-    # tail curling out left along the keys, striped
-    arc(430, 880, 190, 95, 130, 330, 52, ORANGE)
-    for a in (165, 205, 245, 285):
+    # tail curling out low-left along the desk edge, ending behind the
+    # body (never poking a stray cap onto the belly)
+    arc(400, 920, 205, 80, 150, 282, 50, ORANGE)
+    for a in (185, 225, 262):
         t = math.radians(a)
-        ellipse(430 + 190 * math.cos(t), 880 + 95 * math.sin(t), 17, 30, ORANGE_D)
-    ellipse(268, 818, 34, 30, CREAM)               # tail tip
+        ellipse(400 + 205 * math.cos(t), 920 + 80 * math.sin(t), 16, 28, ORANGE_D)
+    ellipse(232, 862, 32, 28, CREAM)               # tail tip
 
-    # planted front leg -> paw pressed flat on the keys (left)
-    line(520, 720, 408, 896, 92, ORANGE)
-    ellipse(398, 912, 78, 46, ORANGE)              # paw on keys
-    for i, dx in enumerate((-52, -18, 18, 52)):    # toe beans squished out
-        ellipse(398 + dx, 948, 17, 14, PINK)
+    # the big red ENTER key the paw is mashing -- that is what sent it;
+    # label sits on the key's front strip, below the paw, so it reads
+    rect(296, 848, 216, 118, C("8f1d2c"))
+    rect(296, 848, 216, 104, RED)
+    text(338, 924, "ENTER", 5, WHITE)
+
+    # planted front leg -> paw pressed flat on ENTER (left)
+    line(530, 714, 420, 848, 96, ORANGE)
+    ellipse(404, 868, 86, 48, ORANGE)              # paw on the key
+    for dx in (-58, -20, 20, 58):                  # toe beans squished out
+        ellipse(404 + dx, 906, 18, 14, PINK)
     # motion lines + flying keycaps around the planted paw
-    for (x1, y1, x2, y2) in [(300, 846, 252, 822), (308, 892, 254, 892),
-                             (494, 846, 542, 820)]:
-        line(x1, y1, x2, y2, 11, YELLOW)
-    for (kx, ky, ch, ang) in [(238, 742, 'Q', -18), (548, 726, '!', 14),
-                              (168, 826, 'Z', 10)]:
+    for (x1, y1, x2, y2) in [(286, 800, 234, 772), (300, 762, 262, 726)]:
+        line(x1, y1, x2, y2, 12, YELLOW)
+    for (kx, ky, ch, ang) in [(238, 742, 'Q', -18), (150, 700, '!', 14),
+                              (140, 826, 'Z', 10)]:
         rect(kx - 30, ky - 30, 60, 60, KEY_D)
         rect(kx - 30, ky - 30, 60, 52, KEY)
         text(kx - 10, ky - 14, ch, 4, INK)
 
-    # raised denial paw (right, palm out by the face)
-    line(788, 726, 892, 560, 88, ORANGE)
+    # raised denial paw (right, palm out by the face); dark rim so the
+    # orange paw reads against the orange head behind it
+    line(788, 726, 892, 560, 100, ORANGE_D)
+    line(788, 726, 892, 560, 84, ORANGE)
+    ellipse(902, 512, 74, 84, ORANGE_D)
     ellipse(902, 512, 66, 76, ORANGE)
     ellipse(902, 528, 34, 40, PINK)                # main pad
     for dx, dy in [(-44, -52), (-15, -66), (15, -66), (44, -52)]:
