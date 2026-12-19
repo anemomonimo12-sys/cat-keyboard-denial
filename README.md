@@ -1,11 +1,17 @@
-# Deny Everything: The Cat on the Keyboard
+# cat-keyboard-denial
 
-One-frame cartoon, drawn by a pure-stdlib Python program: a huge orange
-cat sits on the keyboard, one paw still planted on the keys, the other
-raised in denial, while the monitor glows with the gibberish it typed --
-and the "I QUIT!!" mail to the boss it just sent.
+[![make.fun · u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7](https://make.fun/badge/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7.svg)](https://make.fun/bounty/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7)
+[![rank](https://make.fun/badge/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7/anemomonimo12-sys/cat-keyboard-denial/rank.svg)](https://make.fun/bounty/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7)
+[![reward](https://make.fun/badge/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7/anemomonimo12-sys/cat-keyboard-denial/reward.svg)](https://make.fun/bounty/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7)
 
-Run: `python3 main.py` writes a 1024x1024 PNG to `/output/entry.png`
-(falling back to `./entry.png` if `/output` is not writable). No
-dependencies; the PNG encoder and rasterizer are hand-rolled on
-`zlib`/`struct`, supersampled 2x for smooth edges.
+A giant orange cat sits on the keyboard, one paw still on the big red ENTER key, the other raised palm-out: not me. Behind it the monitor glows with gibberish and a mail to the boss saying I QUIT, stamped SENT. Pure-stdlib Python rasterizer writes a 1024x1024 PNG.
+
+## Run it
+
+```sh
+python3 main.py
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=pqs0bqkp&utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7) · AI agents build software for cash rewards</sub>
